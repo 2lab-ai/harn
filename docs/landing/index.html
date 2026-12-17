@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>harn — see what your coding agent loads</title>
-<meta name="description" content="harn lists every skill, plugin, hook, memory file, MCP server, CLAUDE.md and AGENTS.md that Claude Code or the Codex CLI loads before your first message, with its size, its source and the official switch that turns it off. Every change is reversible, byte for byte.">
+<title>harn — see what Claude Code and Codex CLI load</title>
+<meta name="description" content="See what Claude Code and the Codex CLI load before your first message. Use harn to trace skills, plugins and MCP servers to their source and undo changes.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://harn.2lab.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="harn">
-<meta property="og:title" content="harn — see what your coding agent loads">
+<meta property="og:title" content="harn — see what Claude Code and Codex CLI load">
 <meta property="og:description" content="Every skill, plugin, hook, MCP server, CLAUDE.md and AGENTS.md in Claude Code's or Codex's first request: its size, its source, the switch that turns it off. Reversible, byte for byte.">
 <meta property="og:image" content="https://harn.2lab.ai/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,12 +28,13 @@
 <script src="/site.js"></script>
 <script src="./ga4.js"></script>
 </head>
-<body>
+<body itemscope itemtype="https://schema.org/WebSite" itemid="https://harn.2lab.ai/#website">
+<meta itemprop="url" content="https://harn.2lab.ai/">
 <a class="skip" href="#main">Skip to content</a>
 <div class="sheet">
 
 <header class="nav">
-  <a class="brand" href="/">harn</a>
+  <a class="brand" href="/"><span itemprop="name">harn</span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="#how">How it works</a>
     <a href="#install">Install</a>
@@ -42,12 +43,14 @@
   <button class="theme" type="button" aria-pressed="false" hidden>Dark</button>
 </header>
 
-<main id="main">
+<main id="main" itemprop="mainEntity" itemscope itemtype="https://schema.org/SoftwareApplication" itemid="https://harn.2lab.ai/#software">
+<meta itemprop="url" content="https://harn.2lab.ai/">
+<meta itemprop="applicationCategory" content="DeveloperApplication">
 
 <section class="hero" aria-labelledby="hero-h">
-  <p class="label">Claude Code · Codex CLI · macOS · Linux · preview</p>
+  <p class="label">Claude Code · Codex CLI · <span itemprop="operatingSystem">macOS</span> · <span itemprop="operatingSystem">Linux</span> · preview</p>
   <h1 id="hero-h">See what your coding agent loads before your first message.</h1>
-  <p class="lede">harn lists every skill, plugin, hook, memory file, MCP server, <code>CLAUDE.md</code> and <code>AGENTS.md</code> that Claude Code or the Codex CLI puts into its first request, with its size, where it came from, and the official switch that turns it off. Every change is reversible, byte for byte.</p>
+  <p class="lede" itemprop="description"><span itemprop="name">harn</span> lists every skill, plugin, hook, memory file, MCP server, <code>CLAUDE.md</code> and <code>AGENTS.md</code> that Claude Code or the Codex CLI puts into its first request, with its size, where it came from, and the official switch that turns it off. Every change is reversible, byte for byte.</p>
   <div class="cmd">
     <code><span class="prompt" aria-hidden="true">$</span> <span class="cmd-text">brew install 2lab-ai/tap/harn-preview</span></code>
     <button class="copy" type="button" data-copy="brew install 2lab-ai/tap/harn-preview" aria-label="Copy the install command" hidden>copy</button>
@@ -467,7 +470,7 @@ apply? [y/N]</pre>
   </div>
   <p class="after">Claude Code <span class="sep" aria-hidden="true">·</span> Codex CLI</p>
   <ul class="end-links">
-    <li><a href="https://github.com/2lab-ai/harn">GitHub</a></li>
+    <li><a itemprop="sameAs" href="https://github.com/2lab-ai/harn">GitHub</a></li>
     <li><a href="https://github.com/2lab-ai/harn#readme">README</a></li>
     <li><a href="https://github.com/2lab-ai/harn/releases">Releases</a></li>
     <li><a href="https://github.com/2lab-ai/harn/issues">Issues</a></li>
