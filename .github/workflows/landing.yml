@@ -34,7 +34,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check docs/landing (local assets exist, nothing loaded from elsewhere, CSP-safe, < 2 MB)
+      - name: Check docs/landing (local assets exist, GA4 is the only external load, CSP-safe, < 2 MB)
         shell: bash
         run: |
           python3 - docs/landing <<'PY'
@@ -42,7 +42,17 @@ jobs:
           from html.parser import HTMLParser
           root = pathlib.Path(sys.argv[1]).resolve(); errs = []
           SITE = 'https://harn.2lab.ai/'  # canonical, og:url and og:image name this host; nothing else may
+          entry = root / 'index.html'; ga4 = root / 'ga4.js'
+          if not ga4.is_file(): errs.append('index.html: ga4.js is missing')
+          else:
+              ga = ga4.read_text(encoding='utf-8')
+              for needle in ('G-R7C8CHD45C', 'send_page_view: true', 'https://www.googletagmanager.com/gtag/js?id=${measurementId}', 'localhost|127\\.0\\.0\\.1'):
+                  if needle not in ga: errs.append(f'ga4.js: missing {needle}')
+          if entry.is_file() and entry.read_text(encoding='utf-8').count('src="./ga4.js"') != 1:
+              errs.append('index.html: expected one local GA4 script')
+          GA_SCRIPT = 'https://www.googletagmanager.com/gtag/js?id=G-R7C8CHD45C'
           def local(ref, base, where):
+              if ref == GA_SCRIPT: return
               if re.match(r'^(https?:)?//', ref): errs.append(f'{where}: loads {ref} from another host'); return
               if ref.startswith(('data:', 'mailto:', '#')) or not ref: return
               p = ref.split('#')[0].split('?')[0]
