@@ -1,0 +1,2 @@
+# Naver reads its ownership file at this exact address; without this line Pages answers 308.
+/naverc95e32133501f543b081cfbf5c095354.html /naverc95e32133501f543b081cfbf5c095354 200
